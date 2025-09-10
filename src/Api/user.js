@@ -36,15 +36,29 @@ userRouter.get("/myConnections", userAuth, async (req, res) => {
    * possible i send request and get accepted
    */
   try {
-    const loggingUser = req.user;
-    const data = await ConnectionRequest.findOne({
+    const loggingUser = req.user._id;
+    const data = await ConnectionRequest.find({
       toUserId: loggingUser,
       status: "Accepted",
-    }).populate("fromUserId", ["firstName", "lastName", "gender", "age"]);
-    const data2 = await ConnectionRequest.findOne({
+    }).populate("fromUserId", [
+      "firstName",
+      "lastName",
+      "gender",
+      "age",
+      "about",
+      "photoUrl",
+    ]);
+    const data2 = await ConnectionRequest.find({
       fromUserId: loggingUser,
       status: "Accepted",
-    }).populate("toUserId", ["firstName", "lastName", "gender", "age"]);
+    }).populate("toUserId", [
+      "firstName",
+      "lastName",
+      "gender",
+      "age",
+      "about",
+      "photoUrl",
+    ]);
     if (!data && !data2) {
       throw new Error("You don't have connections");
     }

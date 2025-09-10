@@ -1,7 +1,7 @@
 const express = require("express");
 const Reqrouter = express.Router();
 const { userAuth } = require("../model/userAuth");
-const { ConnectionRequest } = require("../model/ConnectionRequestSchema");
+const ConnectionRequest = require("../model/ConnectionRequestSchema");
 
 /**
  * Edge cases:
@@ -51,7 +51,7 @@ Reqrouter.post(
 
       // using logical operator
 
-      const isPresent = await ConnectionRequest.findOne({
+      const isPresent = await ConnectionRequest?.findOne({
         $or: [
           { toUserId: toUserId, fromUserId: fromUserId },
           { toUserId: fromUserId, fromUserId: toUserId },
@@ -92,7 +92,7 @@ Reqrouter.post(
       }
 
       const userPresent = await ConnectionRequest.findOne({
-        _id: requestId,
+        fromUserId: requestId,
         toUserId: req.user._id,
         status: "Interested",
       });

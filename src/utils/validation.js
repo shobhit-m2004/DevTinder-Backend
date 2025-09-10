@@ -13,7 +13,14 @@ const validation = (req) => {
 };
 
 const ValidationForEdit = (req) => {
-  const editable = ["firstName", "lastName", "age", "gender"];
+  const editable = [
+    "firstName",
+    "lastName",
+    "age",
+    "gender",
+    "about",
+    "photoUrl",
+  ];
   return Object.keys(req).every((key) => editable.includes(key));
 };
 

@@ -36,10 +36,14 @@ const userSchema = mongoose.Schema({
     },
   },
 
-  photUrl: {
+  photoUrl: {
     type: String,
     default:
       "https://t4.ftcdn.net/jpg/15/55/40/81/240_F_1555408193_BAmsSxXroI8nvq8PkB3E4dbOGrOpTFPL.jpg",
+  },
+
+  about: {
+    type: String,
   },
 });
 

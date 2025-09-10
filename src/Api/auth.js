@@ -16,6 +16,13 @@ Authrouter.post("/signup", async (req, res) => {
 
   const saltRounds = 10;
   const hashedPassword = await bcrypt.hash(req.body.password, saltRounds);
+  const email = req.body.email;
+
+  const checkExistence = await User.findOne({ email });
+
+  if (checkExistence) {
+    return res.status(400).json({ message: "email-Id already exists" });
+  }
 
   const user = new User({
     firstName: req.body.firstName,
@@ -28,7 +35,7 @@ Authrouter.post("/signup", async (req, res) => {
 
   try {
     await user.save();
-    res.send("User created successfully");
+    res.json({ message: "User created successfully" });
   } catch (error) {
     res.status(500).send(error.message || "Internal Server Error");
   }
